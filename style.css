@@ -1,0 +1,279 @@
+/* ==========================================================================
+   1. GLOBAL RESETS & GENERAL STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: Roboto, Arial, sans-serif;
+  background-color: #0f0f0f; /* YouTube actual dark theme */
+  color: white;
+  padding-top: 56px; /* Prevents the fixed topbar from covering your videos! */
+}
+
+
+/* ==========================================================================
+   2. FIXED TOPBAR NAVIGATION
+   ========================================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Spreads groups to far edges */
+  padding: 0 16px;
+  height: 56px; /* YouTube's standard header height */
+  background-color: #161616; /* FIXED: Changed from white to dark mode */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Keeps it layered above video grid */
+  border-bottom: 1px solid #272727; /* Subtle clean separator line */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) ;
+}
+
+/* Logo Sizing */
+  /* ==========================================================================
+   LOGO ALIGNMENT FIX (Paste at the very bottom)
+   ========================================================================== */
+
+/* Forces the image and your new span text to sit side-by-side on the same line */
+.logo-box {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 4px; /* Space between the logo graphic and the text */
+  margin-right: 50px;
+}
+.logo-box span {
+  font-family: "YouTube Sans", Roboto, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600; /* Makes it bold */
+  letter-spacing: -0.5px; /* Squeezes the letters closer for that authentic look */
+  color: #ffffff;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px; /* Pushes it away from the logo icon slightly */
+  text-shadow: 2px 2px 4px rgba(98, 98, 98, 0.6);
+}
+
+
+.logo-box img {
+  height: 34px;
+  width: auto;
+  cursor: pointer;
+  display: block;
+  margin-right: ;
+}
+
+/* Search Box Layout */
+.search-box {
+  display: flex;
+  width: 600px; /* Locked at YouTube size */
+  margin: 0 40px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #121212;
+  border: 1px solid #303030;
+  border-radius: 20px 0 0 20px; /* Rounds only the left side */
+  color: white;
+  outline: none;
+}
+
+.search-btn {
+  background-color: #222;
+  border: 1px solid #303030;
+  border-left: none; /* Blends it perfectly with the input */
+  border-radius: 0 20px 20px 0; /* Rounds only the right side */
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* Action Buttons & Icons */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+}
+
+
+
+.user-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-btn img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  filter: none; /* Keeps profile photo colors intact */
+}
+
+/* ==========================================================================
+   3. THE MAIN RESPONSIVE GRID
+   ========================================================================== */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px 16px; /* Row gap and Column gap */
+  padding: 24px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. CARD ITEM CONFINEMENT
+   ========================================================================== */
+.card-video {
+  width: 100%;
+  border-radius: 12px;
+  border: 8px solid transparent;
+  transition: background-color 0.2s ease;
+  padding: 5px;
+}
+
+/* FIXED: Removed empty property that was crashing the file */
+.card-video:hover {
+  background-color: #272727; /* Adds a nice, clean subtle dark gray hover state */
+}
+
+.card-button {
+  all: unset;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. IMAGES & TIMESTAMPS
+   ========================================================================== */
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #222;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.time {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   6. HORIZONTAL ALIGNMENT (AVATAR & INFO)
+   ========================================================================== */
+.card-channel {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.card-profileimg {
+  flex-shrink: 0;
+}
+
+.card-profileimg img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #333;
+  display: block;
+}
+
+/* ==========================================================================
+   7. COMPACT COLUMN TEXT
+   ========================================================================== */
+.video-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f1f1;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.channelname {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.views-stuff {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: #aaa;
+}
+/* ==========================================================================
+   ADDED HOVER EFFECTS (Paste this at the very bottom of your file)
+   ========================================================================== */
+
+/* Gives the header buttons (menu, upload, notifications) a smooth circular glow */
+.topbar button:not(.search-btn):hover {
+  background-color: #272727;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+/* Darkens the search button slightly when you hover over it, just like real YouTube */
+.search-btn:hover {
+  background-color: #303030;
+  transition: background-color 0.2s ease;
+}
+
+/* Adds a subtle border glow to the search input when you click inside it to type */
+.search-input:focus {
+  border-color: #fefefe; /* YouTube's classic blue focus color */
+}
+.card-video:hover {
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.04);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+/* ==========================================================================
+   ADDED TEXT LOGO STYLING (Paste at the very bottom)
+   ========================================================================== */
+
+/* Targets the unclassed span inside your logo container */

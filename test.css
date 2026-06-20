@@ -1,0 +1,214 @@
+/* ==========================================================================
+   1. GLOBAL RESETS & GENERAL STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: Roboto, Arial, sans-serif;
+  background-color: #0f0f0f; /* YouTube actual dark theme */
+  color: white;
+  padding-top: 56px; /* Prevents the fixed topbar from covering your videos! */
+}
+
+/* ==========================================================================
+   2. FIXED TOPBAR NAVIGATION
+   ========================================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Spreads groups to far edges */
+  padding: 0 16px;
+  height: 56px; /* YouTube's standard header height */
+  background-color: #0f0f0f; /* FIXED: Changed from white to dark mode */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Keeps it layered above video grid */
+  border-bottom: 1px solid #272727; /* Subtle clean separator line */
+}
+
+/* Logo Sizing */
+.logo-box img {
+  height: 20px;
+  width: auto;
+  cursor: pointer;
+  display: block;
+}
+
+/* Search Box Layout */
+.search-box {
+  display: flex;
+  flex: 1; /* Makes the search bar expand to fill extra space */
+  max-width: 600px;
+  margin: 0 40px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #121212;
+  border: 1px solid #303030;
+  border-radius: 20px 0 0 20px;
+  color: white;
+  outline: none;
+}
+
+/* Action Buttons & Icons */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+}
+
+button img {
+  filter: invert(1); /* Turns your black icons white so they show on dark mode */
+}
+
+.user-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-btn img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  filter: none; /* Keeps profile photo colors intact */
+}
+
+/* ==========================================================================
+   3. THE MAIN RESPONSIVE GRID
+   ========================================================================== */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px 16px; /* Row gap and Column gap */
+  padding: 24px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. CARD ITEM CONFINEMENT
+   ========================================================================== */
+.card-video {
+  width: 100%;
+  border-radius: 12px;
+  border: 8px solid transparent;
+  transition: background-color 0.2s ease;
+  padding: 5px;
+}
+
+/* FIXED: Removed empty property that was crashing the file */
+.card-video:hover {
+  background-color: #272727; /* Adds a nice, clean subtle dark gray hover state */
+}
+
+.card-button {
+  all: unset;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. IMAGES & TIMESTAMPS
+   ========================================================================== */
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #222;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.time {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   6. HORIZONTAL ALIGNMENT (AVATAR & INFO)
+   ========================================================================== */
+.card-channel {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.card-profileimg {
+  flex-shrink: 0;
+}
+
+.card-profileimg img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #333;
+  display: block;
+}
+
+/* ==========================================================================
+   7. COMPACT COLUMN TEXT
+   ========================================================================== */
+.video-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f1f1;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.channelname {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.views-stuff {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: #aaa;
+}
